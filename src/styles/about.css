@@ -1,0 +1,410 @@
+.about {
+  --land: 2.3;
+  position: relative;
+  background: var(--black);
+}
+/* starts underneath the hero's last, black frame */
+[data-motion='on'] .about {
+  margin-top: -100vh;
+  margin-top: -100lvh;
+}
+.mask {
+  display: block;
+  overflow: hidden;
+}
+
+/* ---------- eyes open into the portrait ---------- */
+.about__open {
+  height: 350vh;
+}
+.about__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.about__pic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--black);
+}
+.about__full,
+.about__eyes {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: auto;
+  max-width: none;
+  transform-origin: 0 0;
+}
+.about__frame {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 39.5vw;
+  height: 100%;
+  visibility: hidden;
+}
+.about__text {
+  position: absolute;
+  left: var(--gut);
+  top: 50%;
+  width: min(50.5vw, 1000px);
+  transform: translateY(-47%);
+}
+.about__name {
+  overflow: hidden;
+  padding: 0 0.6vw 1.4vw 0;
+  font-size: min(27vh, 19vw);
+  --side: #8b0009;
+}
+.about__id {
+  display: grid;
+  gap: 0.18em;
+  font-size: min(7.4vh, 5vw);
+  color: var(--red);
+  margin-top: 0.05em;
+}
+.about__id .mask {
+  padding-block: 0.03em;
+}
+.about__intro {
+  margin-top: 4.6vh;
+  max-width: 24em;
+  font-weight: 500;
+  font-size: clamp(18px, min(2.08vw, 3.55vh), 38px);
+  line-height: 1.36;
+}
+.about__edu {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 4.4vh;
+  padding-top: 2.4vh;
+  border-top: 2px solid var(--red);
+  font-size: clamp(15px, 1.2vw, 20px);
+  line-height: 1.45;
+  color: var(--muted);
+}
+.about__edu strong {
+  color: var(--white);
+  font-weight: 650;
+}
+.about__years {
+  font-size: min(8.4vh, 5vw);
+  color: var(--white);
+}
+
+/* ---------- corridor of focus areas ---------- */
+.hall {
+  --d: 108vw;
+  --lens: 62vw;
+  position: relative;
+  z-index: 2;
+  height: 420vh;
+}
+.hall__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #050406;
+  perspective: var(--lens);
+  perspective-origin: 50% 50%;
+}
+.hall__cap {
+  position: absolute;
+  z-index: 3;
+  left: var(--gut);
+  bottom: 5.4vh;
+}
+.hall__world,
+.hall__world ul {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.hall__world {
+  will-change: transform;
+}
+.hall__floor {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(var(--d) * 3);
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+  background:
+    linear-gradient(0deg, rgba(5, 4, 6, 0.94), rgba(5, 4, 6, 0.4) 55%, rgba(229, 9, 20, 0.5) 100%),
+    repeating-linear-gradient(90deg, #8d8780 0 0.5vw, #4b4743 0.5vw 0.9vw, #b5aea5 0.9vw 1.1vw, #6a645e 1.1vw 2.3vw, #35322f 2.3vw 2.8vw);
+}
+.hall__wall {
+  position: absolute;
+  top: 0;
+  display: flex;
+  width: var(--d);
+  height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  border-top: 0.7vw solid #dedcd8;
+}
+.hall__wall.is-l {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: translateZ(calc(var(--at) * var(--d) * -1)) rotateY(90deg);
+}
+.hall__wall.is-r {
+  right: 0;
+  flex-direction: row-reverse;
+  transform-origin: 100% 50%;
+  transform: translateZ(calc(var(--at) * var(--d) * -1)) rotateY(-90deg);
+}
+.hall__wall.is-red {
+  background: linear-gradient(90deg, #c10410, #e50914 60%, #d00612);
+}
+.hall__wall.is-black {
+  background: #0c0a0b;
+}
+.hall__wall img {
+  flex: 0 0 38%;
+  width: 38%;
+  height: 100%;
+  object-fit: cover;
+  border-inline: 0.55vw solid #f2f0ed;
+}
+.hall__wall.is-red img {
+  background: #0c0a0b;
+}
+.hall__wall.is-black img {
+  background: #d60812;
+}
+.hall__type {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 4.5%;
+}
+.hall__wall:not(:has(img)) .hall__type {
+  padding-inline: 7%;
+}
+.hall__word {
+  display: grid;
+  gap: 0.13em;
+  width: max-content;
+  color: var(--white);
+  transform-origin: 0 50%;
+  text-shadow: 0.03em 0.035em 0 rgba(0, 0, 0, 0.55);
+}
+.hall__wall.is-black .hall__word {
+  color: var(--red);
+}
+.hall__end {
+  position: absolute;
+  inset: -1px;
+  transform: translateZ(calc(var(--d) * -3));
+  background: var(--red);
+}
+.hall__shade {
+  position: absolute;
+  inset: 0;
+  background: #050406;
+}
+
+/* the wall that ends the corridor and opens the projects: same box in both places */
+.wall-title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(110% 120% at 24% 84%, #ec0512 0%, #d9020f 45%, #b8000a 100%);
+  font-size: calc(min(46vh, 25vw) / 0.735);
+  --side: #4d0005;
+}
+
+@media (max-aspect-ratio: 95/100) {
+  .about__open {
+    height: 330vh;
+  }
+  /* never wider than the drawing can fill from the hair down to the beard */
+  .about {
+    --pic-w: min(100vw, 47svh);
+    --pic-h: 39svh;
+  }
+  .about__frame {
+    width: var(--pic-w);
+    height: var(--pic-h);
+  }
+  .about__text {
+    top: auto;
+    bottom: 4svh;
+    width: calc(100vw - var(--gut) * 2);
+    transform: none;
+  }
+  .about__name {
+    font-size: min(15svh, 32vw);
+    padding-bottom: 3vw;
+  }
+  .about__id {
+    font-size: min(5svh, 10.4vw);
+  }
+  .about__intro {
+    margin-top: 2.4svh;
+    font-size: clamp(16px, min(4.5vw, 2.3svh), 30px);
+  }
+  .about__edu {
+    margin-top: 2.4svh;
+    padding-top: 1.6svh;
+    font-size: clamp(14px, 3.6vw, 20px);
+    gap: 14px;
+  }
+  .about__years {
+    font-size: min(6svh, 10.6vw);
+  }
+  .hall {
+    --d: 190vw;
+    --lens: 120vw;
+    height: 360vh;
+  }
+  /* a tall wall stacks its two halves */
+  .hall__wall.is-l,
+  .hall__wall.is-r {
+    flex-direction: column;
+  }
+  .hall__wall.is-r {
+    flex-direction: column-reverse;
+  }
+  .hall__wall img {
+    flex: 0 0 52%;
+    width: 100%;
+    height: 52%;
+    border-inline: 0;
+    border-block: 1.6vw solid #f2f0ed;
+  }
+  .hall__type {
+    width: 100%;
+  }
+  .wall-title {
+    font-size: 31.4vw;
+  }
+}
+
+/* ---------- motion off: plain, still, complete ---------- */
+[data-motion='off'] .about__open,
+[data-motion='off'] .hall {
+  height: auto;
+}
+[data-motion='off'] .about__pin {
+  position: relative;
+  min-height: 100svh;
+}
+[data-motion='off'] .about__pic {
+  left: auto;
+  width: 39.5vw;
+}
+[data-motion='off'] .about__full {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 8%;
+}
+[data-motion='off'] .about__eyes,
+[data-motion='off'] .hall__floor,
+[data-motion='off'] .hall__end,
+[data-motion='off'] .hall__wall img {
+  display: none;
+}
+[data-motion='off'] .hall__pin {
+  position: relative;
+  height: auto;
+  padding: calc(var(--lid) + 7vh) var(--gut) 12vh;
+  perspective: none;
+}
+[data-motion='off'] .hall__cap {
+  position: static;
+}
+[data-motion='off'] .hall__world,
+[data-motion='off'] .hall__world ul,
+[data-motion='off'] .hall__wall,
+[data-motion='off'] .hall__wall .hall__type,
+[data-motion='off'] .hall__word {
+  position: static;
+  padding: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  transform-style: flat;
+  will-change: auto;
+  border: 0;
+  background: none;
+}
+[data-motion='off'] .hall__wall:nth-child(odd) .hall__word {
+  color: var(--white);
+}
+[data-motion='off'] .hall__wall:nth-child(even) .hall__word {
+  color: var(--red);
+}
+[data-motion='off'] .hall__world ul {
+  display: grid;
+  gap: 2.4vh;
+  margin-top: 4vh;
+}
+[data-motion='off'] .hall__word {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.12em 0.28em;
+  font-size: calc(min(10vh, 12vw) / 0.735);
+}
+@media (max-aspect-ratio: 95/100) {
+  [data-motion='off'] .about__pin {
+    display: grid;
+    height: auto;
+  }
+  [data-motion='off'] .about__pic {
+    position: relative;
+    justify-self: end;
+    width: var(--pic-w);
+    height: var(--pic-h);
+  }
+  [data-motion='off'] .about__text {
+    position: relative;
+    bottom: 0;
+    padding-block: 5vh;
+  }
+}
+/* tablets have the height to show more of him */
+@media (max-aspect-ratio: 95/100) and (min-width: 600px) {
+  .about {
+    --pic-w: min(100vw, 52svh);
+    --pic-h: 43svh;
+  }
+}
+
+@media (max-height: 500px) and (min-aspect-ratio: 95/100) {
+  .about__text {
+    top: calc(50% + var(--lid) / 3);
+  }
+  .about__name {
+    font-size: 21vh;
+  }
+  .about__id {
+    font-size: 6.4vh;
+  }
+  .about__intro {
+    max-width: none;
+    margin-top: 12px;
+    font-size: 14.5px;
+  }
+  .about__edu {
+    margin-top: 10px;
+    padding-top: 8px;
+    font-size: 13px;
+  }
+}

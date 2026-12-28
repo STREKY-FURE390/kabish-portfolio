@@ -1,0 +1,310 @@
+.work {
+  position: relative;
+  z-index: 1;
+  height: 900vh;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  background: var(--black);
+}
+[data-motion='off'] .work {
+  margin-top: 0;
+}
+.work__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--black);
+}
+.proj,
+.proj__edge {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+[data-motion='on'] .proj,
+[data-motion='on'] .proj__edge {
+  visibility: hidden;
+}
+.proj__edge {
+  background: #f2f0ed;
+}
+.is-black {
+  background-color: var(--black);
+  --side: #8b0009;
+}
+.is-red {
+  background: radial-gradient(110% 120% at 24% 84%, #ec0512 0%, #d9020f 45%, #bb000a 100%);
+  --side: #4d0005;
+}
+
+.proj__art,
+.proj__art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.proj__art img {
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+/* on short, wide screens the speech bubble stays below the header */
+@media (min-aspect-ratio: 6/5) {
+  .proj--p2 .proj__art img {
+    object-position: 100% 8%;
+  }
+}
+/* the picture dims where it runs under the type */
+.proj--p2 .proj__art,
+.proj--p3 .proj__art,
+.proj--p6 .proj__art {
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, var(--dim, 0.12)) 0, #000 46%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, var(--dim, 0.12)) 0, #000 46%);
+}
+.proj--p6 .proj__art {
+  --dim: 0;
+}
+
+.proj__text {
+  position: absolute;
+  left: var(--gut);
+  top: 17.5vh;
+  width: min(56vw, 1100px);
+}
+.proj__name {
+  display: grid;
+  gap: 0.105em;
+  margin-top: 3.4vh;
+  font-size: calc(min(26vh, 15.6vw) / 0.735);
+}
+.proj__name[data-lines='2'] {
+  font-size: calc(min(18.4vh, 11.4vw) / 0.735);
+}
+.proj__name[data-lines='3'] {
+  font-size: calc(min(13.6vh, 8.6vw) / 0.735);
+}
+.proj--p2 .proj__name {
+  font-size: calc(min(20.5vh, 13.4vw) / 0.735);
+}
+.proj__line {
+  max-width: 21em;
+  text-wrap: balance;
+  margin-top: 4.6vh;
+  font-weight: 600;
+  font-size: clamp(18px, min(1.75vw, 3vh), 31px);
+  line-height: 1.34;
+}
+.proj__text .btn {
+  margin-top: 3.6vh;
+  /* stays reachable by keyboard while its panel waits off stage */
+  visibility: visible;
+}
+
+/* ---------- details ---------- */
+.sheet {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--white);
+  overflow: hidden;
+}
+.sheet::backdrop {
+  background: rgba(5, 4, 6, 0.72);
+}
+.sheet__in {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, 1180px);
+  padding-left: clamp(0px, 9vw, 150px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.55) transparent;
+}
+.sheet__in.is-black {
+  background-color: var(--panel);
+}
+.sheet__bar {
+  position: absolute;
+  z-index: 3;
+  top: clamp(18px, 3.65vh, 34px);
+  left: clamp(0px, 9vw, 150px);
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--gut);
+}
+.sheet__art {
+  position: absolute;
+  right: 0;
+  top: 0;
+  /* on a short screen the picture shrinks, so it never reaches down behind the words */
+  width: min(66%, 88vh);
+  opacity: 0.96;
+  -webkit-mask-image: linear-gradient(200deg, #000 42%, transparent 74%);
+  mask-image: linear-gradient(200deg, #000 42%, transparent 74%);
+}
+.sheet__art img {
+  width: 100%;
+  height: auto;
+}
+.sheet__body {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 17vh var(--gut) 5vh;
+}
+.sheet__name {
+  display: grid;
+  gap: 0.105em;
+  font-size: calc(min(17vh, 15vw) / 0.735);
+}
+.sheet__name[data-lines='2'] {
+  font-size: calc(min(13vh, 12vw) / 0.735);
+}
+.sheet__name[data-lines='3'] {
+  font-size: calc(min(10vh, 10vw) / 0.735);
+}
+.sheet__line {
+  max-width: 25em;
+  text-wrap: balance;
+  margin-top: 4vh;
+  font-weight: 600;
+  font-size: clamp(19px, 1.7vw, 27px);
+  line-height: 1.34;
+}
+.sheet__more {
+  max-width: 38em;
+  text-wrap: pretty;
+  margin-top: 1.8vh;
+  font-size: clamp(16px, 1.15vw, 19px);
+  line-height: 1.6;
+}
+.sheet__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 56px;
+  margin-top: 3.4vh;
+}
+.sheet__facts dt {
+  font-size: 15px;
+  opacity: 0.74;
+}
+.sheet__facts dd {
+  font-weight: 650;
+  font-size: 18px;
+}
+.sheet__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4.4vh;
+}
+
+/* tall and squarish windows: picture on top, words underneath */
+@media (max-aspect-ratio: 6/5) {
+  .proj__art {
+    top: var(--lid);
+    height: 55%;
+  }
+  .proj__art img {
+    object-position: 50% 0;
+  }
+  .proj--p2 .proj__art,
+  .proj--p3 .proj__art,
+  .proj--p6 .proj__art,
+  .proj__art {
+    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  }
+  .proj__text {
+    top: auto;
+    bottom: 5svh;
+    width: calc(100vw - var(--gut) * 2);
+  }
+  .proj__name {
+    margin-top: 2svh;
+    font-size: calc(min(17svh, 25vw) / 0.735);
+  }
+  .proj__name[data-lines='2'] {
+    font-size: calc(min(11.4svh, 18vw) / 0.735);
+  }
+  .proj__name[data-lines='3'] {
+    font-size: calc(min(8.2svh, 16vw) / 0.735);
+  }
+  .proj--p2 .proj__name {
+    font-size: calc(min(12.4svh, 24vw) / 0.735);
+  }
+  .proj__line {
+    margin-top: 2.4svh;
+  }
+  .proj__text .btn {
+    margin-top: 2.4svh;
+  }
+  .sheet__in,
+  .sheet__bar {
+    padding-left: 0;
+    left: 0;
+  }
+  .sheet__bar {
+    top: 0;
+    height: var(--lid);
+    padding: 0 var(--gut);
+    background: #050406;
+  }
+  .sheet__art {
+    top: var(--lid);
+    width: min(100%, 78svh);
+  }
+  .sheet__body {
+    padding-top: calc(var(--lid) + min(62vw, 22svh));
+  }
+}
+
+[data-motion='off'] .work {
+  height: auto;
+}
+[data-motion='off'] .work__pin {
+  position: relative;
+  height: auto;
+}
+[data-motion='off'] .work__title,
+[data-motion='off'] .proj {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+}
+[data-motion='off'] .proj__edge {
+  position: relative;
+  height: 10px;
+}
+
+@media (max-height: 500px) and (min-aspect-ratio: 95/100) {
+  .proj__text {
+    top: 14vh;
+  }
+  .proj__name {
+    margin-top: 2vh;
+  }
+  .proj__line,
+  .proj__text .btn {
+    margin-top: 3vh;
+  }
+  .proj__line {
+    font-size: 15px;
+  }
+  .proj--p6 .proj__art img {
+    object-position: 100% 24%;
+  }
+}

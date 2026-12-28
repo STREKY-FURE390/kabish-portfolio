@@ -1,0 +1,15 @@
+import { createRoot } from 'react-dom/client'
+import '@fontsource/anton/latin-400.css'
+import '@fontsource/league-gothic/latin-400.css'
+import '@fontsource-variable/instrument-sans/wght.css'
+import './styles/base.css'
+import './styles/ui.css'
+import './styles/hero.css'
+import './styles/about.css'
+import './styles/projects.css'
+import './styles/credits.css'
+import './styles/contact.css'
+import './motion.js'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(<App />)
